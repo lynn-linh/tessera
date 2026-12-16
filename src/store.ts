@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import type { Kind } from './data/items'
 
 export type Day = { coffee?: number; fruitveg?: number; outdoors?: string; sweat?: string; air?: string; margin?: string }
-export type Week = { alcohol?: number; organic?: string; vape?: string; unusual?: string[] }
+export type Week = { alcohol?: number; organic?: string; nicotine?: string[]; vape?: string /* older journals: yes/no */; unusual?: string[] }
 export type Month = { C4?: number; C5?: string; A4?: string[]; prompt?: string; reflection?: string; done?: boolean }
 export type Chapter = {
   id: string; title: string; from: number; to?: number

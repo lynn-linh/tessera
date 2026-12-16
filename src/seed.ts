@@ -65,7 +65,7 @@ export function sampleJournal(): Journal {
     if (daysBetween(mon, today) < 7) continue
     const u = r()
     j.weeks[weekKey(mon)] = {
-      alcohol: Math.floor(r() * 5), organic: ['none', 'once', 'few', 'most'][Math.floor(r() * 4)], vape: 'no',
+      alcohol: Math.floor(r() * 5), organic: ['none', 'once', 'few', 'most'][Math.floor(r() * 4)], nicotine: ['none'],
       unusual: u < 0.6 ? ['nothing'] : u < 0.75 ? ['smoke'] : u < 0.88 ? ['cleaners'] : ['solvents'],
     }
   }

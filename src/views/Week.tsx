@@ -1,6 +1,6 @@
 import type { Journal, Week as W } from '../store'
 import { addDays, fmt, isoWeek, parse, todayISO, weekDays, weekKey, weekSummary } from '../store'
-import { ORGANIC, UNUSUAL, VAPE } from '../data/items'
+import { NICOTINE, ORGANIC, UNUSUAL } from '../data/items'
 import { Spot } from '../components/Art'
 import { Choices, H2, Icon, Label, Screen, Stepper, Title } from '../components/ui'
 import { DayTiles } from './Today'
@@ -82,8 +82,9 @@ export function Week({ j, update, monday, setMonday, onDay }: {
           <div className="mt-3"><Choices options={ORGANIC} value={w?.organic} onChange={v => set({ organic: (v as string) || undefined })} /></div>
         </section>
         <section className="py-5">
-          <H2>Did you vape this week?</H2>
-          <div className="mt-3"><Choices options={VAPE} value={w?.vape} onChange={v => set({ vape: (v as string) || undefined })} /></div>
+          <H2>This past week, did you do any of the following?</H2>
+          <p className="mt-1 text-[14.5px] text-ink-soft">Pick any that fit.</p>
+          <div className="mt-3"><Choices multi options={NICOTINE} value={w?.nicotine} onChange={v => set({ nicotine: v as string[] })} /></div>
         </section>
         <section className="py-5">
           <H2>Did you recently encounter any of the following?</H2>

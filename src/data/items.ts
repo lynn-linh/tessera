@@ -114,7 +114,12 @@ export const ORGANIC: Opt[] = [
   { value: 'none', label: 'Not this week' }, { value: 'once', label: 'Once' },
   { value: 'few', label: 'A few times' }, { value: 'most', label: 'Most of my shopping' },
 ]
-export const VAPE: Opt[] = [{ value: 'no', label: 'No' }, { value: 'yes', label: 'Yes' }, PNS]
+export const NICOTINE: Opt[] = [
+  { value: 'vape', label: 'Vaping (nicotine-containing vapes)' }, { value: 'pouches', label: 'Nicotine pouches' },
+  { value: 'cigarettes', label: 'Smoked cigarettes' }, { value: 'cigars', label: 'Smoked cigars' },
+  { value: 'smokeless', label: 'Smokeless tobacco' }, { value: 'hookah', label: 'Hookah' },
+  { value: 'none', label: 'None of these', exclusive: true }, { ...PNS, exclusive: true },
+]
 export const UNUSUAL: Opt[] = [
   { value: 'solvents', label: 'Paint or solvents' }, { value: 'smoke', label: 'Wildfire smoke' },
   { value: 'sprays', label: 'Garden or pest sprays' }, { value: 'cleaners', label: 'Harsh cleaners' },
