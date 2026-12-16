@@ -5,7 +5,7 @@ import { C4_SCALE, NATURE, OFTEN, REFLECTIONS } from '../data/items'
 import { article } from '../data/reading'
 import { buildPortrait, portraitKicker } from '../portrait'
 import { PortraitArt } from '../components/Art'
-import { Choices, H2, Hand, Icon, Kicker, Page, Primary, Secondary, Tile, Title } from '../components/ui'
+import { Choices, H2, Hand, Icon, Kicker, Page, Primary, Secondary, Tile, Title, toTop } from '../components/ui'
 
 export function Portraits({ j, update, onRead, startMonthEnd }: {
   j: Journal; update: (fn: (j: Journal) => Journal) => void; onRead: (id: string) => void; startMonthEnd?: boolean
@@ -54,7 +54,7 @@ export function Portraits({ j, update, onRead, startMonthEnd }: {
           <ul className="mt-3 divide-y divide-rule">
             {sorted.map(x => (
               <li key={x.id}>
-                <button type="button" onClick={() => { setOpenId(x.id); window.scrollTo(0, 0) }} className={`flex w-full items-baseline justify-between py-3 text-left ${x.id === p?.id ? 'font-semibold' : ''}`}>
+                <button type="button" onClick={() => { setOpenId(x.id); toTop() }} className={`flex w-full items-baseline justify-between py-3 text-left ${x.id === p?.id ? 'font-semibold' : ''}`}>
                   <span className="font-serif text-[1.1rem] italic">{x.title}</span>
                   <span className="text-[14px] text-ink-soft">{portraitKicker(x).split(' · ')[1]}</span>
                 </button>

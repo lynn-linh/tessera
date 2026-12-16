@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { EMPTY, addDays, isoWeek, parse, todayISO, useJournal } from './store'
 import { sampleJournal } from './seed'
-import { TabBar, type TabId } from './components/ui'
+import { TabBar, toTop, type TabId } from './components/ui'
 import { Cover } from './views/Cover'
 import { Origins } from './views/Origins'
 import { Today } from './views/Today'
@@ -31,7 +31,7 @@ export default function App() {
   const setScreen = (s: Screen, arg?: string) => {
     setScreenState(s)
     history.replaceState(null, '', `#/${s}${arg ? `/${arg}` : ''}`)
-    window.scrollTo(0, 0)
+    toTop()
   }
   useEffect(() => {
     const on = () => { const h = fromHash(); if (h.screen) { setScreenState(h.screen); if (h.screen === 'reading') setReadId(h.arg) } }
@@ -48,7 +48,7 @@ export default function App() {
     body = <Origins j={j} update={update} onDone={() => setScreen('today')} onClose={() => setScreen(j.originsDone ? 'mosaic' : 'cover')} />
   } else {
     body = (
-      <div className="flex min-h-dvh flex-col">
+      <>
         <main className="flex flex-1 flex-col">
           {screen === 'today' && <Today j={j} update={update} date={date} setDate={setDate}
             onRead={id => { setReadId(id); setScreen('reading', id) }}
@@ -59,15 +59,19 @@ export default function App() {
           {screen === 'portraits' && <Portraits j={j} update={update} startMonthEnd={monthEnd} onRead={id => { setReadId(id); setScreen('reading', id) }} />}
           {screen === 'reading' && <Reading j={j} openId={readId} setOpenId={id => { setReadId(id); setScreen('reading', id) }} />}
         </main>
-        <TabBar tab={screen} onTab={toTab} />
-      </div>
+      </>
     )
   }
 
+  const tabs = screen !== 'cover' && screen !== 'origins'
   return (
-    <div className="min-h-dvh bg-[#E6DBC8] sm:py-6">
-      <div className="mx-auto max-w-[460px] overflow-hidden bg-paper sm:rounded-[22px] sm:border sm:border-[#cdbda3] sm:shadow-[0_10px_40px_rgba(60,40,20,.18)]">
-        {body}
+    // On a computer the journal is one notebook page, about A4 in proportion (1:1.4), on a desk.
+    <div className="h-dvh bg-[#E2D6C2] sm:grid sm:place-items-center sm:p-6">
+      <div className="relative flex h-full flex-col overflow-hidden bg-paper [container-type:size] sm:aspect-[5/7] sm:h-[min(100%,1180px)] sm:max-w-full sm:rounded-[4px_12px_12px_4px] sm:shadow-[0_1px_0_#cbbb9f,0_14px_40px_rgba(60,40,20,.22),-6px_0_0_#3a2219]">
+        {screen === 'cover' ? body : (
+          <div id="sheet" className="flex flex-1 flex-col overflow-y-auto overscroll-contain">{body}</div>
+        )}
+        {tabs && <TabBar tab={screen as TabId} onTab={toTab} />}
       </div>
     </div>
   )

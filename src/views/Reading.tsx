@@ -3,7 +3,7 @@ import type { Journal } from '../store'
 import type { Shelf } from '../data/reading'
 import { ARTICLES, SHELF_LABEL, article } from '../data/reading'
 import { KIND_COLOR } from '../data/items'
-import { Dots, Icon, Kicker, Page, Title } from '../components/ui'
+import { Dots, Icon, Kicker, Page, Title, toTop } from '../components/ui'
 
 /** What the person has been writing about lately, as topic words. */
 function topics(j: Journal) {
@@ -75,7 +75,7 @@ export function Reading({ j, openId, setOpenId }: { j: Journal; openId?: string;
       <ul className="mt-3 space-y-3.5">
         {list.map(a => (
           <li key={a.id}>
-            <button type="button" onClick={() => { setOpenId(a.id); window.scrollTo(0, 0) }} className="flex w-full overflow-hidden rounded-md border border-rule bg-sheet text-left hover:bg-white">
+            <button type="button" onClick={() => { setOpenId(a.id); toTop() }} className="flex w-full overflow-hidden rounded-md border border-rule bg-sheet text-left hover:bg-white">
               <span className="w-2 shrink-0" style={{ background: KIND_COLOR[a.kind] }} />
               <span className="flex-1 px-4 py-3.5">
                 <span className="flex justify-between text-[13px] font-semibold tracking-[0.1em] text-ink-soft uppercase"><span>{SHELF_LABEL[a.shelf]}</span><span className="tracking-normal normal-case">{a.mins} min</span></span>

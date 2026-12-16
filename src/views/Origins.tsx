@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { Journal, Parents } from '../store'
 import { todayISO } from '../store'
 import { ORIGINS, label, type OriginPage } from '../data/items'
-import { Choices, Hand, Icon, Primary, Secondary, Tile, Kicker } from '../components/ui'
+import { Choices, Hand, Icon, Primary, Secondary, Tile, Kicker, toTop } from '../components/ui'
 
 function answered(j: Journal, p: OriginPage) {
   if (p.type === 'name') return !!j.name?.trim()
@@ -32,7 +32,7 @@ export function Origins({ j, update, onDone, onClose, start = 0 }: {
   const p = ORIGINS[i]
   const total = ORIGINS.length
   const set = (id: string, v: unknown) => update(x => ({ ...x, origins: { ...x.origins, [id]: v as never } }))
-  const go = (n: number) => { setI(n); window.scrollTo(0, 0) }
+  const go = (n: number) => { setI(n); toTop() }
   const next = () => {
     if (i < total - 1) return go(i + 1)
     update(x => ({ ...x, originsDone: true, begun: x.begun ?? todayISO() }))
@@ -41,10 +41,10 @@ export function Origins({ j, update, onDone, onClose, start = 0 }: {
   const has = answered(j, p)
 
   return (
-    <div className="relative flex min-h-dvh flex-col bg-paper">
+    <div className="relative flex min-h-full flex-col bg-paper">
       <div className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-[#d8ccb8] to-transparent" aria-hidden />
-      <div className="pointer-events-none absolute inset-y-0 left-9 w-px bg-margin" aria-hidden />
-      <div className="relative flex flex-1 flex-col px-6 pt-6 pb-8 pl-14">
+      <div className="pointer-events-none absolute inset-y-0 left-9 w-px bg-margin sm:left-12" aria-hidden />
+      <div className="relative flex flex-1 flex-col px-6 pt-6 pb-8 pl-14 sm:px-12 sm:pt-10 sm:pl-20">
         <div className="flex items-center justify-between">
           <button type="button" onClick={() => (i === 0 ? onClose() : go(i - 1))} aria-label={i === 0 ? 'Close the journal' : 'Previous page'} className="-ml-2 p-2 text-ink-soft hover:text-ink"><Icon name="left" /></button>
           <Kicker className="text-[12px]! tracking-[0.12em]!">Chapter 0 · Origins</Kicker>

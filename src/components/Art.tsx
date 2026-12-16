@@ -77,7 +77,7 @@ export function PortraitArt({ art }: { art: string }) {
 }
 
 /** The 3×3 tile emblem on the cover. */
-export function Emblem({ size = 46 }: { size?: number }) {
+export function Emblem({ size = 46 }: { size?: number | string }) {
   const c = [SAGE, CLAY, '#EAD9BC', GOLD, '#EAD9BC', BLUE, '#EAD9BC', SAGE, CLAY]
   return (
     <div className="inline-grid grid-cols-3 gap-2 rounded-md border border-[#7a5a44] p-3">

@@ -1,4 +1,7 @@
 import type { ReactNode } from 'react'
+
+/** The journal scrolls inside its page, not the window. */
+export function toTop() { document.getElementById('sheet')?.scrollTo(0, 0) }
 import type { Kind, Opt } from '../data/items'
 import { KIND_COLOR } from '../data/items'
 
@@ -128,7 +131,7 @@ export type TabId = typeof TABS[number]['id']
 
 export function TabBar({ tab, onTab }: { tab: TabId; onTab: (t: TabId) => void }) {
   return (
-    <nav className="sticky bottom-0 z-10 grid grid-cols-5 border-t-2 border-cover-deep bg-bark pb-[env(safe-area-inset-bottom)]" aria-label="Journal sections">
+    <nav className="z-10 grid shrink-0 grid-cols-5 border-t-2 border-cover-deep bg-bark pb-[env(safe-area-inset-bottom)]" aria-label="Journal sections">
       {TABS.map(t => (
         <button key={t.id} type="button" onClick={() => onTab(t.id)} aria-current={tab === t.id ? 'page' : undefined}
           className={`flex flex-col items-center gap-1 border-t-[3px] pt-3 pb-3 text-[13px] ${tab === t.id ? 'border-kicker bg-bark-deep font-semibold text-white' : 'border-transparent text-cream/85 hover:text-white'}`}>
@@ -144,8 +147,8 @@ export function TabBar({ tab, onTab }: { tab: TabId; onTab: (t: TabId) => void }
 export function Page({ children }: { children: ReactNode }) {
   return (
     <div className="relative flex-1">
-      <div className="pointer-events-none absolute inset-y-0 left-6 w-px bg-margin" aria-hidden />
-      <div className="relative px-6 pt-8 pb-14 pl-11">{children}</div>
+      <div className="pointer-events-none absolute inset-y-0 left-6 w-px bg-margin sm:left-10" aria-hidden />
+      <div className="relative px-6 pt-8 pb-14 pl-11 sm:px-12 sm:pt-11 sm:pl-18">{children}</div>
     </div>
   )
 }
