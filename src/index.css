@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("./fonts/fraunces-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Caveat";
+  src: url("./fonts/caveat-latin-500.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+
+@theme {
+  --color-paper: #F4ECDF;
+  --color-sheet: #FAF5EA;
+  --color-ink: #2A211C;
+  --color-ink-soft: #5E544B;
+  --color-rule: #D9CDB9;
+  --color-edge: #9C8E80;
+  --color-margin: #E3A58F;
+  --color-cover: #4A2E22;
+  --color-cover-deep: #2E1D15;
+  --color-bark: #4B2F24;
+  --color-bark-deep: #3A2219;
+  --color-cream: #F1E6D0;
+  --color-kicker: #A0482A;
+  --color-go: #4A6650;
+  --color-go-tint: #E3EADF;
+  --color-pen: #2E4A70;
+
+  /* Tile colors, one per kind of entry */
+  --color-t-place: #6E8B74;
+  --color-t-work: #D07A5A;
+  --color-t-water: #7F9EA8;
+  --color-t-habits: #CFA448;
+  --color-t-words: #2E4A70;
+
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+}
+
+html, body { background: var(--color-paper); }
+body { font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+
+/* Hard offset shadows, the same as Mosaic: a solid block down-right. */
+@utility shadow-hard { box-shadow: 4px 4px 0 0 var(--color-ink); }
+@utility shadow-hard-sm { box-shadow: 3px 3px 0 0 var(--color-ink); }
+
+/* The leather cover: a faint dot grain. */
+@utility grain {
+  background-color: var(--color-cover);
+  background-image: radial-gradient(rgba(0,0,0,.18) 1px, transparent 1.2px);
+  background-size: 6px 6px;
+}
+
+/* Ruled lines under handwriting. */
+@utility ruled {
+  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), var(--color-rule) calc(100% - 1px));
+  background-size: 100% 2.6rem;
+  line-height: 2.6rem;
+}
+
+:focus-visible { outline: 2px solid var(--color-kicker); outline-offset: 2px; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
