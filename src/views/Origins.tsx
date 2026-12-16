@@ -2,9 +2,10 @@ import { useState } from 'react'
 import type { Journal, Parents } from '../store'
 import { todayISO, units } from '../store'
 import { ORIGINS, inUnits, label, type OriginPage } from '../data/items'
-import { Choices, Hand, Icon, Primary, Secondary, Tile, Kicker, toTop } from '../components/ui'
+import { Spot } from '../components/Art'
+import { Choices, Icon, Primary, Quiet, TextInput, Tile, toTop } from '../components/ui'
 
-function answered(j: Journal, p: OriginPage) {
+export function answered(j: Journal, p: OriginPage) {
   if (p.type === 'name') return !!j.name?.trim()
   if (p.type === 'end') return true
   const v = j.origins[p.id]
@@ -39,73 +40,64 @@ export function Origins({ j, update, onDone, onClose, start = 0 }: {
     onDone()
   }
   const has = answered(j, p)
+  const back = () => (i === 0 ? onClose() : go(i - 1))
 
   return (
-    <div className="relative flex min-h-full flex-col bg-paper">
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-[#d8ccb8] to-transparent" aria-hidden />
-      <div className="pointer-events-none absolute inset-y-0 left-9 w-px bg-margin sm:left-12" aria-hidden />
-      <div className="relative flex flex-1 flex-col px-6 pt-6 pb-8 pl-14 sm:px-12 sm:pt-10 sm:pl-20">
-        <div className="flex items-center justify-between">
-          <button type="button" onClick={() => (i === 0 ? onClose() : go(i - 1))} aria-label={i === 0 ? 'Close the journal' : 'Previous page'} className="-ml-2 p-2 text-ink-soft hover:text-ink"><Icon name="left" /></button>
-          <Kicker className="text-[12px]! tracking-[0.12em]!">Chapter 0 · Origins</Kicker>
-          <span className="text-[14px] whitespace-nowrap text-ink-soft">page {i + 1} of {total}</span>
+    <div className="mx-auto flex min-h-dvh w-full max-w-[36rem] flex-col px-6 pt-5 pb-8 sm:pt-10">
+      <div className="flex items-center gap-3">
+        <button type="button" onClick={back} aria-label={i === 0 ? 'Close' : 'Previous question'} className="-ml-2 rounded-full p-2 text-ink-soft hover:bg-sand hover:text-ink"><Icon name="left" className="size-5" /></button>
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-sand" role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={i + 1} aria-label="Where you began">
+          <div className="h-full rounded-full bg-go transition-[width]" style={{ width: `${((i + 1) / total) * 100}%` }} />
         </div>
+        <span className="text-[14px] text-ink-soft tabular-nums">{i + 1} of {total}</span>
+      </div>
 
-        <div className="mt-4 flex gap-[7px]" aria-hidden>
-          {ORIGINS.map((q, k) => (
-            <button key={q.id} type="button" tabIndex={-1} onClick={() => go(k)} className="flex-1">
-              <span className={`block aspect-square w-full rounded-[3px] ${k === i ? 'outline-2 outline-offset-1 outline-kicker' : ''} ${answered(j, q) && q.type !== 'end' ? '' : 'border border-rule'}`}
-                style={{ background: answered(j, q) && q.type !== 'end' ? `var(--color-t-${q.kind})` : undefined }} />
+      {(p.type === 'name' || p.type === 'end') && <Spot name={p.type === 'name' ? 'origins' : 'done'} className="mx-auto mt-8 w-44" />}
+
+      <p className={`${p.type === 'name' || p.type === 'end' ? 'mt-6' : 'mt-10'} text-[15px] text-ink-soft`}>{p.kicker}</p>
+      <h1 className="mt-2 font-serif text-[clamp(1.75rem,7vw,2.2rem)] leading-[1.15] font-medium tracking-[-0.01em]">
+        {inUnits(p.prompt, units(j) === 'km')}
+      </h1>
+      {p.help && <p className="mt-3 text-[15.5px] leading-relaxed text-ink-soft">{p.help}</p>}
+      {'distance' in p && p.distance && (
+        <div className="mt-4 inline-flex self-start rounded-full bg-sand p-1 text-[14px]" role="group" aria-label="Distance units">
+          {(['miles', 'km'] as const).map(u => (
+            <button key={u} type="button" aria-pressed={units(j) === u} onClick={() => update(x => ({ ...x, units: u }))}
+              className={`rounded-full px-4 py-1.5 ${units(j) === u ? 'bg-cream font-medium text-ink shadow-sm' : 'text-ink-soft hover:text-ink'}`}>
+              {u === 'miles' ? 'Miles' : 'Kilometres'}
             </button>
           ))}
         </div>
+      )}
 
-        <p className="mt-8 font-serif text-[1.15rem] text-ink-soft italic">{p.kicker}</p>
-        <h1 className="mt-2 font-serif text-[clamp(1.9rem,8.4vw,2.35rem)] leading-[1.12] font-semibold tracking-[-0.01em]">
-          {inUnits(p.prompt, units(j) === 'km')}
-        </h1>
-        {p.help && <p className="mt-2 text-[15px] text-ink-soft">{p.help}</p>}
-        {'distance' in p && p.distance && (
-          <div className="mt-4 inline-flex self-start rounded-full border border-edge p-1 text-[14px]" role="group" aria-label="Distance units">
-            {(['miles', 'km'] as const).map(u => (
-              <button key={u} type="button" aria-pressed={units(j) === u} onClick={() => update(x => ({ ...x, units: u }))}
-                className={`rounded-full px-4 py-1.5 font-medium ${units(j) === u ? 'bg-ink text-white' : 'text-ink-soft hover:text-ink'}`}>
-                {u === 'miles' ? 'Miles' : 'Kilometres'}
-              </button>
-            ))}
-          </div>
+      <div className="mt-7">
+        {p.type === 'name' && (
+          <>
+            <TextInput label="Your name" value={j.name} placeholder="Your first name or a nickname" onChange={s => update(x => ({ ...x, name: s }))} />
+            <p className="mt-3 text-[15px] text-ink-soft">{p.note}</p>
+            <p className="mt-6 text-[15.5px] leading-relaxed text-ink-soft">The next few questions are about where you began. They’re asked once. After that, the journal is a page a day.</p>
+          </>
         )}
+        {(p.type === 'single' || p.type === 'multi') && (
+          <>
+            <Choices list options={p.options} multi={p.type === 'multi'} value={j.origins[p.id] as string | string[] | undefined} onChange={v => set(p.id, v)} />
+            {p.words && (
+              <div className="mt-6">
+                <p className="mb-2 text-[15px] text-ink-soft">In your own words (optional)</p>
+                <TextInput label="In your own words" value={j.origins[`${p.id}_words`] as string | undefined} placeholder="a street, a view, a smell…" onChange={s => set(`${p.id}_words`, s)} />
+              </div>
+            )}
+          </>
+        )}
+        {p.type === 'parents' && <ParentsPage value={(j.origins.G3 ?? {}) as Parents} onChange={v => set('G3', v)} />}
+        {p.type === 'end' && <EndPage j={j} />}
+      </div>
 
-        <div className="mt-7">
-          {p.type === 'name' && (
-            <>
-              <Hand label="Your name" value={j.name} placeholder="Your name" onChange={s => update(x => ({ ...x, name: s }))} />
-              <p className="mt-4 text-[15px] text-ink-soft">{p.note}</p>
-              <p className="mt-6 text-[15px] leading-relaxed text-ink-soft">The next eleven pages ask about where you began. They’re asked once. Then the journal becomes a page a day: about thirty seconds.</p>
-            </>
-          )}
-          {(p.type === 'single' || p.type === 'multi') && (
-            <>
-              <Choices grid options={p.options} multi={p.type === 'multi'} value={j.origins[p.id] as string | string[] | undefined} onChange={v => set(p.id, v)} />
-              {p.words && (
-                <div className="mt-7">
-                  <p className="text-[15px] text-ink-soft">In your own words (optional)</p>
-                  <Hand label="In your own words" value={j.origins[`${p.id}_words`] as string | undefined} placeholder="a street, a view, a smell…" onChange={s => set(`${p.id}_words`, s)} />
-                </div>
-              )}
-            </>
-          )}
-          {p.type === 'parents' && <ParentsPage value={(j.origins.G3 ?? {}) as Parents} onChange={v => set('G3', v)} />}
-          {p.type === 'end' && <EndPage j={j} />}
-        </div>
-
-
-        <div className="mt-auto flex gap-4 pt-10">
-          <Secondary className="flex-1" onClick={() => (i === 0 ? onClose() : go(i - 1))}>Back</Secondary>
-          <Primary className="flex-[1.8] whitespace-nowrap" onClick={next}>
-            {i === total - 1 ? 'Turn to today' : has || p.type === 'end' ? 'Next page' : 'Skip for now'} <Icon name="arrow" className="size-5" />
-          </Primary>
-        </div>
+      <div className="mt-auto flex items-center justify-between gap-3 pt-10">
+        <Quiet onClick={back} className="-ml-4">Back</Quiet>
+        <Primary onClick={next}>
+          {i === total - 1 ? 'Start today’s page' : has || p.type === 'end' ? 'Continue' : 'Skip for now'}
+        </Primary>
       </div>
     </div>
   )
@@ -115,12 +107,12 @@ function ParentsPage({ value, onChange }: { value: Parents; onChange: (v: Parent
   const row = (who: 'mother' | 'father', title: string) => {
     const unsure = who === 'mother' ? 'motherUnsure' : 'fatherUnsure'
     return (
-      <div className="mt-2">
-        <p className="text-[15px] font-medium text-ink">{title}</p>
-        <Hand label={`${title}: place of birth`} value={value[who]} placeholder="a town, a region, a country"
+      <div>
+        <p className="mb-2 text-[15.5px] font-medium">{title}</p>
+        <TextInput label={`${title}: place of birth`} value={value[who]} placeholder="a town, a region, a country"
           onChange={s => onChange({ ...value, [who]: s, [unsure]: false, pns: false })} />
-        <label className="mt-3 flex items-center gap-2 text-[15px] text-ink-soft">
-          <input type="checkbox" className="size-4 accent-[#4A6650]" checked={!!value[unsure]} onChange={e => onChange({ ...value, [unsure]: e.target.checked, [who]: e.target.checked ? '' : value[who], pns: false })} />
+        <label className="mt-2.5 flex items-center gap-2 text-[15px] text-ink-soft">
+          <input type="checkbox" className="size-4 accent-[#5C7D63]" checked={!!value[unsure]} onChange={e => onChange({ ...value, [unsure]: e.target.checked, [who]: e.target.checked ? '' : value[who], pns: false })} />
           Not sure
         </label>
       </div>
@@ -138,14 +130,14 @@ function ParentsPage({ value, onChange }: { value: Parents; onChange: (v: Parent
 function EndPage({ j }: { j: Journal }) {
   return (
     <div>
-      <p className="text-[17px] leading-relaxed text-ink-soft">You can revise any of it from <em>Your mosaic</em>. From here on, the journal asks a little each day.</p>
-      <ul className="mt-6 divide-y divide-rule border-y border-rule">
+      <p className="text-[16.5px] leading-relaxed text-ink-soft">You can change any of this later from Mosaic. From here on, the journal asks a little each day.</p>
+      <ul className="mt-6 space-y-3">
         {ORIGINS.filter(p => p.type !== 'end' && p.type !== 'name').map(p => (
-          <li key={p.id} className="flex items-start gap-3 py-3">
+          <li key={p.id} className="flex items-start gap-3">
             <span className="mt-1"><Tile kind={answered(j, p) ? p.kind : undefined} empty={!answered(j, p)} /></span>
-            <span className="flex-1 text-[15px]">
+            <span className="flex-1 text-[15px] leading-snug">
               <span className="text-ink-soft">{p.kicker}</span><br />
-              <span className="text-ink">{summaryLine(j, p) ?? '—'}</span>
+              <span>{summaryLine(j, p) ?? '—'}</span>
             </span>
           </li>
         ))}
