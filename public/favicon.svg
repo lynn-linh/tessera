@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A mosaic moon: a crescent cut into three freeform tiles, in warm tones. -->
+  <defs>
+    <mask id="moon">
+      <circle cx="30" cy="33" r="29" fill="#fff"/>
+      <circle cx="44" cy="23" r="22" fill="#000"/>
+      <path d="M2 14 L22 27 M8 55 L28 38" stroke="#000" stroke-width="4.5" fill="none"/>
+    </mask>
+  </defs>
+  <g mask="url(#moon)">
+    <path d="M0 0 H64 V20 L22 27 L0 12 Z" fill="#F2CF84"/>
+    <path d="M0 12 L22 27 L28 38 L6 56 L0 56 Z" fill="#E3A64A"/>
+    <path d="M6 56 L28 38 L64 20 V64 H0 V56 Z" fill="#D07A5A"/>
+  </g>
+</svg>
