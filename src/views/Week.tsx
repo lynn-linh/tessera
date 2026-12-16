@@ -88,7 +88,6 @@ export function Week({ j, update, monday, setMonday, onDay }: {
         </section>
         <section className="py-5">
           <H2>Did you recently encounter any of the following?</H2>
-          <p className="mt-1 text-[14.5px] text-ink-soft">Pick any that fit.</p>
           <div className="mt-3"><Choices multi options={UNUSUAL} value={w?.unusual} onChange={v => set({ unusual: v as string[] })} /></div>
         </section>
       </div>
