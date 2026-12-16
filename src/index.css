@@ -68,3 +68,8 @@ button:disabled { cursor: default; }
   .no-print { display: none !important; }
   html, body { background: #fff; }
 }
+
+/* Dot cursor (CursorDot.tsx): hide the arrow everywhere except where you type. */
+html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
+html.has-dot-cursor input:not([type="checkbox"]):not([type="radio"]), html.has-dot-cursor textarea { cursor: text !important; }
+@media print { canvas[aria-hidden="true"] { display: none !important; } }
