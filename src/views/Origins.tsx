@@ -62,10 +62,7 @@ export function Origins({ j, update, onDone, onClose, start = 0 }: {
 
         <p className="mt-8 font-serif text-[1.15rem] text-ink-soft italic">{p.kicker}</p>
         <h1 className="mt-2 font-serif text-[clamp(1.9rem,8.4vw,2.35rem)] leading-[1.12] font-semibold tracking-[-0.01em]">
-          {p.note && p.type !== 'end' && p.type !== 'name' ? (() => {
-            const k = p.prompt.lastIndexOf(' ')
-            return <>{p.prompt.slice(0, k + 1)}<span className="whitespace-nowrap">{p.prompt.slice(k + 1)}<sup className="text-kicker">†</sup></span></>
-          })() : p.prompt}
+          {p.prompt}
         </h1>
         {p.help && <p className="mt-2 text-[15px] text-ink-soft">{p.help}</p>}
 
@@ -92,9 +89,6 @@ export function Origins({ j, update, onDone, onClose, start = 0 }: {
           {p.type === 'end' && <EndPage j={j} />}
         </div>
 
-        {p.note && p.type !== 'name' && p.type !== 'end' && (
-          <p className="mt-7 font-serif text-[1.02rem] leading-relaxed text-ink-soft italic">† Why we ask: {p.note.charAt(0).toLowerCase() + p.note.slice(1)}</p>
-        )}
 
         <div className="mt-auto flex gap-4 pt-10">
           <Secondary className="flex-1" onClick={() => (i === 0 ? onClose() : go(i - 1))}>Back</Secondary>
