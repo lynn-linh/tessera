@@ -77,8 +77,6 @@ export const ORIGINS: OriginPage[] = [
   { id: 'C1', code: 'C1', kind: 'water', kicker: 'The water you grew up on', type: 'single',
     prompt: 'Growing up, where did your drinking water mostly come from?', options: WATER,
     note: 'Well and surface water can carry farm chemicals.' },
-  { id: 'G3', code: 'G3', kind: 'words', kicker: 'Before you', type: 'parents',
-    prompt: 'Where were your parents born?', help: 'In your own words: a town, a region or a country. Whatever you know.' },
   { id: 'A3', code: 'A3', kind: 'place', kicker: 'Your neighbours', type: 'multi',
     prompt: 'Have you ever lived within about a mile of any of these?', options: NEAR, help: 'Pick any that fit.' },
   { id: 'D1', code: 'D1', kind: 'habits', kicker: 'Old habits', type: 'single',
@@ -94,6 +92,8 @@ export const ORIGINS: OriginPage[] = [
   { id: 'C2', code: 'C2', kind: 'water', kicker: 'Where you are now', type: 'single',
     prompt: 'Where does your drinking water mostly come from today?', options: WATER,
     note: 'Your water source can change over a lifetime. Later changes go in a new chapter.' },
+  { id: 'G3', code: 'G3', kind: 'words', kicker: 'Before you', type: 'parents',
+    prompt: 'Where were your parents born?', help: 'In your own words: a town, a region or a country. Provide as much or as little information as you want to share.' },
   { id: 'end', kind: 'words', kicker: 'Chapter 0 is written', type: 'end',
     prompt: 'That’s where you began.' },
 ]
