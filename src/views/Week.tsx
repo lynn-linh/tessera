@@ -83,7 +83,7 @@ export function Week({ j, update, monday, setMonday, onDay }: {
         </section>
         <section className="py-5">
           <H2>This past week, did you do any of the following?</H2>
-          <p className="mt-1 text-[14.5px] text-ink-soft">Pick any that fit.</p>
+          <p className="mt-1 text-[14.5px] text-ink-soft">If you’re not sure, your best guess is OK.</p>
           <div className="mt-3"><Choices multi options={NICOTINE} value={w?.nicotine} onChange={v => set({ nicotine: v as string[] })} /></div>
         </section>
         <section className="py-5">
