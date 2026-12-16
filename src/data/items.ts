@@ -63,7 +63,7 @@ export const C4_SCALE = ['Very hard', 'Hard', 'In between', 'Easy', 'Very easy']
 // ---------- Chapter 0 · Origins: asked once, about 12 pages ----------
 export type OriginPage =
   | { id: string; code?: string; kind: Kind; kicker: string; type: 'name' | 'intro' | 'end' | 'parents'; prompt: string; note?: string; help?: string }
-  | { id: string; code?: string; kind: Kind; kicker: string; type: 'single' | 'multi'; prompt: string; options: Opt[]; note?: string; help?: string; words?: boolean }
+  | { id: string; code?: string; kind: Kind; kicker: string; type: 'single' | 'multi'; prompt: string; options: Opt[]; note?: string; help?: string; words?: boolean; distance?: boolean }
 
 export const ORIGINS: OriginPage[] = [
   { id: 'name', kind: 'words', kicker: 'The first page', type: 'name',
@@ -77,7 +77,7 @@ export const ORIGINS: OriginPage[] = [
   { id: 'C1', code: 'C1', kind: 'water', kicker: 'The water you grew up on', type: 'single',
     prompt: 'Growing up, where did your drinking water mostly come from?', options: WATER,
     note: 'Well and surface water can carry farm chemicals.' },
-  { id: 'A3', code: 'A3', kind: 'place', kicker: 'Your neighbours', type: 'multi',
+  { id: 'A3', code: 'A3', kind: 'place', kicker: 'Your neighbours', type: 'multi', distance: true,
     prompt: 'Have you ever lived within about a mile of any of these?', options: NEAR, help: 'Pick any that fit.' },
   { id: 'D1', code: 'D1', kind: 'habits', kicker: 'Old habits', type: 'single',
     prompt: 'Have you ever smoked regularly?', options: [{ value: 'never', label: 'Never' }, { value: 'used_to', label: 'Used to' }, { value: 'currently', label: 'Currently' }, PNS] },
@@ -137,6 +137,11 @@ export const REFLECTIONS = [
   'What place would you go back to from this month?',
   'What did your hands spend the most time doing?',
 ]
+
+/** "about a mile" in the person's units: 1 mile ≈ 1.6 km, said as "about 1.5 kilometres". */
+export function inUnits(text: string, metric: boolean) {
+  return metric ? text.replace('about a mile', 'about 1.5 kilometres') : text
+}
 
 export function label(opts: Opt[], v?: string) {
   return opts.find(o => o.value === v)?.label

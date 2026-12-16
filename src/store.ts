@@ -18,6 +18,7 @@ export type Parents = { mother?: string; father?: string; motherUnsure?: boolean
 
 export type Journal = {
   name?: string
+  units?: 'miles' | 'km'
   begun?: string // ISO date
   origins: Record<string, string | string[] | Parents | undefined>
   originsDone?: boolean
@@ -130,6 +131,12 @@ export function weekTile(j: Journal, monday: string): { kind: Kind; strength: nu
 export function birthYear(j: Journal) {
   const d = j.origins.W1
   return typeof d === 'string' && /^\d{4}s$/.test(d) ? Number(d.slice(0, 4)) : undefined
+}
+
+/** Miles by default in the US, kilometres elsewhere, until the person picks. */
+export function units(j: Journal): 'miles' | 'km' {
+  if (j.units) return j.units
+  return /-(US|LR|MM)$/i.test(navigator.language) ? 'miles' : 'km'
 }
 
 export function uid() { return Math.random().toString(36).slice(2, 10) }

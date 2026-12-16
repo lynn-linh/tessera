@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Journal, Parents } from '../store'
-import { todayISO } from '../store'
-import { ORIGINS, label, type OriginPage } from '../data/items'
+import { todayISO, units } from '../store'
+import { ORIGINS, inUnits, label, type OriginPage } from '../data/items'
 import { Choices, Hand, Icon, Primary, Secondary, Tile, Kicker, toTop } from '../components/ui'
 
 function answered(j: Journal, p: OriginPage) {
@@ -62,9 +62,19 @@ export function Origins({ j, update, onDone, onClose, start = 0 }: {
 
         <p className="mt-8 font-serif text-[1.15rem] text-ink-soft italic">{p.kicker}</p>
         <h1 className="mt-2 font-serif text-[clamp(1.9rem,8.4vw,2.35rem)] leading-[1.12] font-semibold tracking-[-0.01em]">
-          {p.prompt}
+          {inUnits(p.prompt, units(j) === 'km')}
         </h1>
         {p.help && <p className="mt-2 text-[15px] text-ink-soft">{p.help}</p>}
+        {'distance' in p && p.distance && (
+          <div className="mt-4 inline-flex self-start rounded-full border border-edge p-1 text-[14px]" role="group" aria-label="Distance units">
+            {(['miles', 'km'] as const).map(u => (
+              <button key={u} type="button" aria-pressed={units(j) === u} onClick={() => update(x => ({ ...x, units: u }))}
+                className={`rounded-full px-4 py-1.5 font-medium ${units(j) === u ? 'bg-ink text-white' : 'text-ink-soft hover:text-ink'}`}>
+                {u === 'miles' ? 'Miles' : 'Kilometres'}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="mt-7">
           {p.type === 'name' && (
