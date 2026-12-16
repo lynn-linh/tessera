@@ -185,7 +185,7 @@ function ChapterForm({ j, initial, onSave, onDelete, onClose }: {
       <Block title="Where did you live?" code="A2"><Choices options={AREA} value={c.area} onChange={v => set({ area: (v as string) || undefined })} /></Block>
       <Block title="Where did your drinking water mostly come from?" code="C2"><Choices options={WATER} value={c.water} onChange={v => set({ water: (v as string) || undefined })} /></Block>
       <Block title="What kind of work did you do?" code="B4"><Choices options={WORK_KIND} value={c.work} onChange={v => set({ work: (v as string) || undefined })} /></Block>
-      <Block title="At work, did you use any of these?" code="B1–B3" help="Pick any that fit.">
+      <Block title="At work, did you use any of these?" code="B1–B3" help="If you’re not sure, we welcome your best guess.">
         <Choices multi options={CHAPTER_EXPOSURES} value={c.exposures} onChange={v => set({ exposures: v as string[] })} />
       </Block>
       <Block title="Were you ever told your home’s water was unsafe to drink, such as a boil notice or contamination warning?" code="C3">

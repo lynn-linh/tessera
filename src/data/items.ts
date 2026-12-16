@@ -78,7 +78,7 @@ export const ORIGINS: OriginPage[] = [
     prompt: 'Growing up, where did your drinking water mostly come from?', options: WATER,
     note: 'Well and surface water can carry farm chemicals.' },
   { id: 'A3', code: 'A3', kind: 'place', kicker: 'Your neighbours', type: 'multi', distance: true,
-    prompt: 'Have you ever lived within about a mile of any of these?', options: NEAR, help: 'Pick any that fit.' },
+    prompt: 'Have you ever lived within about a mile of any of these?', options: NEAR, help: 'If you’re not sure, we welcome your best guess.' },
   { id: 'D1', code: 'D1', kind: 'habits', kicker: 'Old habits', type: 'single',
     prompt: 'Have you ever smoked regularly?', options: [{ value: 'never', label: 'Never' }, { value: 'used_to', label: 'Used to' }, { value: 'currently', label: 'Currently' }, PNS] },
   { id: 'D6', code: 'D6', kind: 'habits', kicker: 'Knocks along the way', type: 'single',
