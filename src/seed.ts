@@ -29,9 +29,9 @@ export function sampleJournal(): Journal {
   const begun = `${year}-01-01`
   const r = rng(7)
   const j: Journal = {
-    name: 'Ada', begun, originsDone: true,
+    begun, originsDone: true,
     origins: {
-      name: 'Ada', W1: '1990s', A1: 'rural', A1_words: 'the orchards outside town, a creek out back',
+      W1: '1990s', A1: 'rural', A1_words: 'the orchards outside town, a creek out back',
       C1: 'private_well', G3: { mother: 'Fresno, California', father: 'a farm town near Guadalajara' },
       A3: ['farm', 'highway'], D1: 'never', D6: 'once', B5: 'no', B4: 'mix', C2: 'municipal',
     },

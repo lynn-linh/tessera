@@ -58,9 +58,8 @@ export function Origins({ j, update, onDone, onClose, start = 0 }: {
       <h1 className="mt-2 font-serif text-[clamp(1.75rem,7vw,2.2rem)] leading-[1.15] font-medium tracking-[-0.01em]">
         {inUnits(p.prompt, units(j) === 'km')}
       </h1>
-      {p.help && <p className="mt-3 text-[15.5px] leading-relaxed text-ink-soft">{p.help}</p>}
       {'distance' in p && p.distance && (
-        <div className="mt-4 inline-flex self-start rounded-full bg-sand p-1 text-[14px]" role="group" aria-label="Distance units">
+        <div className="mt-3 inline-flex self-start rounded-full bg-sand p-1 text-[14px]" role="group" aria-label="Distance units">
           {(['miles', 'km'] as const).map(u => (
             <button key={u} type="button" aria-pressed={units(j) === u} onClick={() => update(x => ({ ...x, units: u }))}
               className={`rounded-full px-4 py-1.5 ${units(j) === u ? 'bg-cream font-medium text-ink shadow-sm' : 'text-ink-soft hover:text-ink'}`}>
@@ -69,6 +68,7 @@ export function Origins({ j, update, onDone, onClose, start = 0 }: {
           ))}
         </div>
       )}
+      {p.help && <p className="mt-3 text-[15.5px] leading-relaxed text-ink-soft">{p.help}</p>}
 
       <div className="mt-7">
         {p.type === 'name' && (
