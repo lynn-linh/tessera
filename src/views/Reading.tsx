@@ -38,7 +38,7 @@ export function Reading({ j, openId, setOpenId }: { j: Journal; openId?: string;
   const open = article(openId)
   if (open) return (
     <Screen>
-      <button type="button" onClick={() => setOpenId(undefined)} className="-ml-2 inline-flex items-center gap-1 rounded-full px-2 py-1 text-[15px] text-ink-soft hover:bg-sand hover:text-ink"><Icon name="left" className="size-4" /> Reading</button>
+      <button type="button" onClick={() => setOpenId(undefined)} className="-ml-2 inline-flex items-center gap-1 rounded-full px-2 py-1 text-[15px] text-ink-soft hover:bg-sand hover:text-ink"><Icon name="left" className="size-4" /> Library</button>
       <Label className="mt-6">{SHELF_LABEL[open.shelf]} · {open.mins} min</Label>
       <Title className="mt-1">{open.title}</Title>
       <p className="mt-3 text-[17px] text-ink-soft">{open.blurb}</p>
@@ -61,13 +61,13 @@ export function Reading({ j, openId, setOpenId }: { j: Journal; openId?: string;
       <div className="flex items-end justify-between gap-4">
         <div>
           <Label>For the curious</Label>
-          <Title className="mt-1">Reading</Title>
+          <Title className="mt-1">Library</Title>
         </div>
         <Spot name="reading" className="w-28 shrink-0" />
       </div>
       <label className="mt-6 flex items-center gap-3 rounded-2xl bg-sand px-4 py-3">
         <Icon name="search" className="size-5 text-ink-faint" />
-        <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search" aria-label="Search the reading" className="w-full bg-transparent text-[16px] placeholder:text-ink-faint focus:outline-none" />
+        <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search" aria-label="Search the library" className="w-full bg-transparent text-[16px] placeholder:text-ink-faint focus:outline-none" />
       </label>
       <div className="mt-3 flex flex-wrap gap-2">
         {(['all', 'primer', 'evidence', 'essay'] as const).map(s => (

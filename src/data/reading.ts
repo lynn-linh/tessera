@@ -1,4 +1,4 @@
-// The reading room. Every source below was checked against its PubMed record
+// The library. Every source below was checked against its PubMed record
 // through NCBI E-utilities on 15 Dec 2026. Article text is a DRAFT for review.
 
 import type { Kind } from './items'
@@ -46,7 +46,7 @@ export const ARTICLES: Article[] = [
   },
   {
     id: 'embodiment', shelf: 'essay', mins: 10, kind: 'place',
-    title: 'How places get under the skin',
+    title: 'Ecosocial perspective',
     blurb: 'Nancy Krieger’s idea of embodiment, in plain words.',
     topics: ['place', 'origins', 'words', 'work'],
     body: [

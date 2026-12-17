@@ -129,7 +129,7 @@ export function Icon({ name, className = 'size-6' }: { name: string; className?:
 
 export const TABS = [
   { id: 'today', label: 'Today' }, { id: 'week', label: 'Week' }, { id: 'mosaic', label: 'Mosaic' },
-  { id: 'portraits', label: 'Portraits' }, { id: 'reading', label: 'Reading' },
+  { id: 'portraits', label: 'Portraits' }, { id: 'reading', label: 'Library' },
 ] as const
 export type TabId = typeof TABS[number]['id']
 
