@@ -78,7 +78,7 @@ function PortraitCard({ p, onRead, onSave, onRedraw }: { p: Portrait; onRead: (i
           <TextInput label="Rewrite the portrait in your own words" rows={6} value={draft} onChange={setDraft} />
           <div className="mt-4 flex items-center justify-between">
             <Quiet className="-ml-4" onClick={() => { setDraft(p.words ?? p.text); setRewriting(false) }}>Cancel</Quiet>
-            <Primary onClick={() => { onSave({ ...p, words: draft.trim() || undefined, kept: true }); setRewriting(false) }}>Keep my words</Primary>
+            <Primary onClick={() => { onSave({ ...p, words: draft.trim() || undefined, kept: true }); setRewriting(false) }}>Save my words</Primary>
           </div>
         </div>
       ) : <p className="mt-4 font-serif text-[1.25rem] leading-[1.6] text-ink">{p.words ?? p.text}</p>}
@@ -102,7 +102,7 @@ function PortraitCard({ p, onRead, onSave, onRedraw }: { p: Portrait; onRead: (i
 
       {!rewriting && (
         <div className="mt-6 flex flex-wrap items-center gap-2">
-          <Primary onClick={() => onSave({ ...p, kept: true })}>{p.kept ? 'Kept' : 'Keep it'}</Primary>
+          <Primary onClick={() => onSave({ ...p, kept: true })}>{p.kept ? 'Saved' : 'Save'}</Primary>
           <Quiet onClick={() => setRewriting(true)}>Rewrite in my words</Quiet>
           {!p.kept && <Quiet onClick={onRedraw}>Draw another</Quiet>}
         </div>
